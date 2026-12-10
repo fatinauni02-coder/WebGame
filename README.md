@@ -2,7 +2,7 @@
 
 A Malaysian mamak-stall time-management game for phones, built with plain HTML, CSS and JavaScript. No frameworks, no libraries.
 
-**Play:** https://YOUR-USERNAME.github.io/mamak-rush/ (turn your phone to landscape)
+**Play:** https://fatinauni02-coder.github.io/WebGame/ (turn your phone to landscape)
 
 ## How to play
 
@@ -20,15 +20,19 @@ Hit the daily target before closing time. Spend your earnings on upgrades betwee
 - Tap-to-queue job system with numbered jobs you can cancel
 - Pathfinding through the aisle so the waiter walks around tables
 - Merging tables for big groups (1–4 people per group)
-- Swipeable restaurant that grows from 4 to 10 tables, then opens an upstairs floor (20 tables); the waiter takes the stairs
+- Swipeable restaurant that grows 2 tables at a time, from 4 up to 20 across two floors; the waiter takes the stairs
 - Hireable host (Kak Mira) who seats customers automatically and holds big groups until a merged table is free
 - Table design upgrades (Plastik → Kayu → Marmar) that make customers eat faster
 - Patience bars, angry customers, 3 lives per day and a rising daily target
 - VIP Datuk customers (double pay, low patience) and same-dish combo bonuses
+- Random kedai drama: customers ask for extra food, hutang, discounts or a free meal (accept or reject), leave reviews, forget their child at the table, or smoke inside until you tell them to go outside; plus chit-chat bubbles
 - Rush hour, plus special days: **Buka Puasa** and **Malam Bola**
-- Upgrade shop (walk speed, cooking speed, patience, a third hand, table design, store size, a helper) and menu unlocks by day
+- Upgrade shop (walk speed, cooking speed, patience, extra hands (up to 6 plates), table design, extra tables, a second floor, a helper) and menu unlocks by day
 - Guided Day 1 tutorial
-- Procedurally drawn SVG customers, food and waiter, with walking animation
+- Test mode in Settings (+RM 100, skip a day) for quick testing
+- Settings with three languages: English, Bahasa Melayu and Manglish (just for fun)
+- Create your own waiter: man, woman with tudung or woman, any skin tone, with your name on the name tag
+- Procedurally drawn SVG customers reflecting Malaysia's mix of people (many skin tones; tudung, songkok, kopiah, turban, bindi, braids, curly hair and more), plus food and walking animation
 - Web Audio music and sound effects, generated in code with no audio files
 - Auto-save with `localStorage`, scaled to fit any landscape screen
 

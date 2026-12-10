@@ -21,7 +21,7 @@
 <div id="hud">
   <div id="target"><span id="targetTxt">Target</span><div class="tbar"><i id="targetBar"></i></div></div>
   <div class="sp"></div>
-  <div><span class="lbl">Duit</span><span id="money" class="bal">RM 0.00</span></div>
+  <div><span class="lbl" data-i18n="money">Duit</span><span id="money" class="bal">RM 0.00</span></div>
   <div id="clock">Day 1 · 02:00</div>
   <div id="lives"></div>
   <div id="combo"></div>
@@ -35,16 +35,16 @@
     <div id="world">
       <div id="stairs" data-k="stairs">
         <svg width="120" height="110" viewBox="0 0 120 110" aria-hidden="true"><path d="M10 100h100v8H10zM22 84h88v8H22zM34 68h76v8H34zM46 52h64v8H46zM58 36h52v8H58zM70 20h40v8H70z" fill="#C98A4B"/><path d="M10 100h100M22 84h88M34 68h76M46 52h64M58 36h52M70 20h40" stroke="#8A5A2B" stroke-width="2"/><path d="M8 98L70 12" stroke="#8A5A2B" stroke-width="4" stroke-linecap="round"/></svg>
-        <span id="stairsTxt">Naik atas</span>
+        <span id="stairsTxt"></span>
       </div>
       <div id="tv" aria-hidden="true"><svg width="72" height="44" viewBox="0 0 72 44"><rect x="1" y="1" width="70" height="38" rx="4" fill="#1A1A1A"/><rect x="5" y="5" width="62" height="30" rx="2" fill="#2E9E4F"/><path d="M36 5v30M5 20h6M61 20h6" stroke="#fff" stroke-width="1" opacity=".7"/><circle cx="36" cy="20" r="6" fill="none" stroke="#fff" stroke-width="1" opacity=".7"/><circle class="ball" cx="30" cy="18" r="2.2" fill="#fff"/><rect x="30" y="39" width="12" height="4" fill="#1A1A1A"/></svg></div>
       <div id="door"></div>
       <div id="kitchen">
-        <div class="kt bal">Dapur</div>
+        <div class="kt bal" data-i18n="kitchen">Dapur</div>
         <div id="cooking"></div>
         <button id="bell" data-k="bell" aria-label="Pick up ready food">
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="M12 3v2"/></svg>
-          <span class="bal" id="bellTxt">Siap!</span>
+          <span class="bal" id="bellTxt"></span>
         </button>
       </div>
       <div id="tables"></div>
@@ -54,65 +54,99 @@
         <div class="follow" id="hfollow"></div>
       </div>
       <div id="waiter">
-        <svg width="48" height="78" viewBox="0 0 48 78" aria-hidden="true"><rect class="lg1" x="16" y="56" width="7" height="20" rx="3" fill="#2A2A2A"/><rect class="lg2" x="25" y="56" width="7" height="20" rx="3" fill="#2A2A2A"/><path d="M11 58v-18a13 12 0 0 1 26 0v18z" fill="#fff" stroke="#FFD08A" stroke-width="1.5"/><path d="M16 38h16v22h-16z" fill="#0B7A4E"/><path d="M36 42l6-10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="33" y="27" width="15" height="4" rx="2" fill="#8A8A8A"/><path d="M12 42l-4 10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="18" r="10" fill="#C68B59"/><path d="M14 16a10 10 0 0 1 20 0c-3-4-6-5-10-5s-7 1-10 5z" fill="#2A1F14"/><path d="M14 13h20v-3a10 6 0 0 0-20 0z" fill="#FFC93C"/><circle cx="20.5" cy="19" r="1.3" fill="#2A1F14"/><circle cx="27.5" cy="19" r="1.3" fill="#2A1F14"/><path d="M21 23q3 2 6 0" fill="none" stroke="#2A1F14" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <div id="wsvg"></div>
+        <span class="tag" id="wname"></span>
         <div id="tray"></div>
         <div id="follow"></div>
       </div>
     </div>
   </div>
+  <button class="edge" id="edgeL"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M9 2L3 7l6 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button>
+  <button class="edge" id="edgeR"><span></span><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M3 2l6 5-6 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="scr" id="scrL" aria-label="Slide left"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="scr" id="scrR" aria-label="Slide right"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M4 2l7 7-7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
   <!-- side panel: always on screen -->
   <div id="side">
-    <button id="bellHud" aria-label="Pick up ready food"><span class="bal">Siap!</span><small id="bellHudTxt">Belum ada</small></button>
-    <button id="floorBtn"><span id="floorTxt">Naik atas</span><i id="floorDot"></i></button>
-    <div class="sl">Tangan kau</div>
+    <button id="bellHud" aria-label="Pick up ready food"><span class="bal" data-i18n="ready">Siap!</span><small id="bellHudTxt"></small></button>
+    <button id="floorBtn"><span id="floorTxt"></span><i id="floorDot"></i></button>
+    <div class="sl" data-i18n="yourHands">Tangan kau</div>
     <div class="hs" id="hands"></div>
     <div style="flex:1"></div>
-    <button id="mergeBtn"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="8" height="8" rx="1.5"/><rect x="11" y="3" width="8" height="8" rx="1.5"/></svg><span id="mergeTxt">Gabung</span></button>
+    <button id="mergeBtn"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="8" height="8" rx="1.5"/><rect x="11" y="3" width="8" height="8" rx="1.5"/></svg><span id="mergeTxt"></span></button>
   </div>
 
+  <div id="note" role="alert"></div>
   <div id="toast"></div>
-  <div id="tip"><span id="tipTxt"></span><button id="skipTut">Skip</button></div>
+  <div id="tip"><span id="tipTxt"></span><button id="skipTut" data-i18n="skip">Skip</button></div>
 </div>
 
 <div class="ov on" id="ovStart" style="align-items:center;gap:40px">
   <div style="flex:1;display:flex;flex-direction:column;gap:14px">
-    <div style="align-self:flex-start;background:#FFC93C;color:#0B7A4E;border-radius:999px;padding:4px 14px;font-weight:800;font-size:12px">Buka 24 jam</div>
+    <div style="align-self:flex-start;background:#FFC93C;color:#0B7A4E;border-radius:999px;padding:4px 14px;font-weight:800;font-size:12px" data-i18n="open24">Buka 24 jam</div>
     <h1 class="bal" style="margin:0;font-size:84px;line-height:.9">Mamak<br><span style="color:#FFC93C">Rush</span></h1>
-    <p style="margin:0;font-size:15px;line-height:1.5;color:#E3FFF1;max-width:400px">Lunch crowd dah sampai. Seat them, take the order, serve fast, collect the duit. Grow your kedai to 20 tables!</p>
-    <div style="display:flex;gap:12px;align-items:center"><button class="big bal" id="contBtn" style="display:none">Sambung</button><button class="big bal" id="startBtn">Jom main!</button><span id="best" style="font-size:13px;color:#E3FFF1"></span></div>
+    <p style="margin:0;font-size:15px;line-height:1.5;color:#E3FFF1;max-width:400px" data-i18n="intro"></p>
+    <div style="display:flex;gap:12px;align-items:center"><button class="big bal" id="contBtn" style="display:none">Sambung</button><button class="big bal" id="startBtn" data-i18n="play">Jom main!</button>
+    <button class="setb" data-set aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><span id="best" style="font-size:13px;color:#E3FFF1"></span></div>
   </div>
   <div class="card" style="width:300px;display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.35">
-    <div class="bal" style="font-size:20px;color:#0B7A4E">Cara main</div>
-    <div><b style="color:#EF4B3A">1</b> Tap a group at the <b>Pintu</b>, then an empty table. You walk them over</div>
-    <div><b style="color:#EF4B3A">2</b> Hand up? Tap the table to take the order</div>
-    <div><b style="color:#EF4B3A">3</b> Bell rings: tap <b>Siap!</b> at the dapur to pick up food</div>
-    <div><b style="color:#EF4B3A">4</b> Tap the table to serve, then collect the duit</div>
-    <div><b style="color:#EF4B3A">5</b> 3–4 orang? Tap <b>Gabung</b>, then an empty table</div>
-    <div><b style="color:#D4A017">↔</b> Swipe the floor to see more tables. Upgrade the kedai to open upstairs</div>
+    <div class="bal" style="font-size:20px;color:#0B7A4E" data-i18n="howTo">Cara main</div>
+    <div data-i18n-html="how1"></div>
+    <div data-i18n-html="how2"></div>
+    <div data-i18n-html="how3"></div>
+    <div data-i18n-html="how4"></div>
+    <div data-i18n-html="how5"></div>
+    <div data-i18n-html="how6"></div>
   </div>
 </div>
 
 <div class="ov" id="ovDay" style="gap:22px"></div>
 
+<div class="ov" id="ovChar" style="align-items:center;justify-content:center;gap:28px;z-index:25">
+  <div style="display:flex;flex-direction:column;gap:12px;width:430px">
+    <h2 class="bal" style="margin:0;font-size:36px;line-height:1" data-i18n="charTitle">Create your waiter</h2>
+    <div class="chars">
+      <button class="chr" data-ct="m"><span class="cpv"></span><span data-i18n="charMan">Man</span></button>
+      <button class="chr" data-ct="ft"><span class="cpv"></span><span data-i18n="charWomanT">Woman (tudung)</span></button>
+      <button class="chr" data-ct="fh"><span class="cpv"></span><span data-i18n="charWomanH">Woman</span></button>
+    </div>
+    <div style="font-size:13px;font-weight:700" data-i18n="charSkin">Skin tone</div>
+    <div class="skins" id="skins"></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px;width:260px;align-items:stretch">
+    <div class="bigpv" id="bigpv"></div>
+    <label for="nameIn" style="font-size:13px;font-weight:700" data-i18n="charName">Your name</label>
+    <input id="nameIn" maxlength="12" autocomplete="off">
+    <button class="big bal" id="charGo" data-i18n="charStart">Start!</button>
+  </div>
+</div>
+
+<div class="ov" id="ovSet" style="flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0B7A4E;z-index:30">
+  <h2 class="bal" style="margin:0;font-size:40px" data-i18n="settings">Settings</h2>
+  <div class="setrow"><span data-i18n="language">Language</span><div class="seg"><button data-lang="en">English</button><button data-lang="ms">Bahasa Melayu</button><button data-lang="mg">Manglish <span class="fun">for fun</span></button></div></div>
+  <div id="mgNote"></div>
+  <div class="setrow"><span data-i18n="sound">Sound</span><div class="seg"><button data-snd="1" data-i18n="on">On</button><button data-snd="0" data-i18n="off">Off</button></div></div>
+  <div class="setrow" id="testRow"><span data-i18n="testTitle">Test mode</span><div class="seg"><button id="test100">+RM 100</button><button id="testSkip" data-i18n="testSkip">Skip day</button></div></div>
+  <button class="big bal" id="setDone" data-i18n="done">Done</button>
+</div>
+
 <div class="ov" id="ovOver" style="flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center">
-  <h2 class="bal" style="margin:0;font-size:56px;line-height:1">Kedai tutup!</h2>
+  <h2 class="bal" style="margin:0;font-size:56px;line-height:1" data-i18n="gameOver">Kedai tutup!</h2>
   <p id="overTxt" style="margin:0;font-size:16px;color:#E3FFF1"></p>
-  <button class="big bal" id="againBtn">Main semula</button>
+  <button class="big bal" id="againBtn" data-i18n="again">Main semula</button>
 </div>
 
 <div class="ov" id="ovPause" style="flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(7,92,58,.94)">
-  <h2 class="bal" style="margin:0;font-size:48px">Rehat jap</h2>
-  <button class="big bal" id="resumeBtn">Sambung</button>
+  <h2 class="bal" style="margin:0;font-size:48px" data-i18n="paused">Rehat jap</h2>
+  <button class="big bal" id="resumeBtn" data-i18n="resume">Sambung</button>
+  <button class="ghostb" data-set data-i18n="settings">Settings</button>
 </div>
 </div>
 
 <div id="rotate">
   <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFC93C" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 12a9 9 0 0 1 4-7.5M21 12a9 9 0 0 1-4 7.5"/></svg>
-  <div class="bal" style="font-size:28px">Pusing phone</div>
-  <div style="font-size:15px;color:#E3FFF1">Mamak Rush is played in landscape</div>
+  <div class="bal" style="font-size:28px" data-i18n="rotate">Pusing phone</div>
+  <div style="font-size:15px;color:#E3FFF1" data-i18n="rotate2">Mamak Rush is played in landscape</div>
 </div>
 
 <script src="script.js"></script>
