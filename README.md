@@ -29,7 +29,7 @@ Hit the daily target before closing time. Spend your earnings on upgrades betwee
 - Rush hour, plus special days: **Buka Puasa** and **Malam Bola**
 - Upgrade shop (walk speed, cooking speed, patience, extra hands (up to 6 plates), table design, extra tables, a second floor, a helper) and menu unlocks by day
 - Guided Day 1 tutorial
-- Test mode in Settings (+RM 100, skip a day) for quick testing
+- Hidden test mode in Settings (+RM 100, skip a day): open the game locally or add `?test` to the link
 - Settings with three languages: English, Bahasa Melayu and Manglish (just for fun)
 - Create your own waiter: man, woman with tudung or woman, any skin tone, with your name on the name tag
 - Procedurally drawn SVG customers reflecting Malaysia's mix of people (many skin tones; tudung, songkok, kopiah, turban, bindi, braids, curly hair and more), plus food and walking animation

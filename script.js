@@ -1080,17 +1080,20 @@ let setFrom = null;
 document.addEventListener('click', e => {
   if (!e.target.closest('[data-set]')) return;
   setFrom = $('#ovDay').classList.contains('on') ? 'shop' : $('#ovPause').classList.contains('on') ? 'pause' : 'start';
-  applyStatic(); $('#testRow').style.display = setFrom === 'start' ? 'none' : 'flex';
+  applyStatic(); $('#testRow').style.display = TEST_MODE && setFrom !== 'start' ? 'flex' : 'none';
   $('#testSkip').style.display = setFrom === 'shop' ? 'none' : '';
   $('#ovSet').classList.add('on');
 });
-/* test mode (for testing the game): free money and skipping a day */
+/* test mode (for testing the game): free money and skipping a day.
+   Hidden from players: only shows when the game is opened from a local file, or with ?test in the link */
+const TEST_MODE = location.protocol === 'file:' || /[?&#]test\b/.test(location.search + location.hash);
 $('#test100').addEventListener('click', () => {
+  if (!TEST_MODE) return;
   S.money += 100; toast(tr('testMoney')); SFX.cash(); render();
   if (setFrom === 'shop') showShop();
 });
 $('#testSkip').addEventListener('click', () => {
-  if (setFrom === 'shop') return;
+  if (!TEST_MODE || setFrom === 'shop') return;
   NOTE = null; $('#note').classList.remove('on'); $('#play').classList.remove('noted');
   S.run = false; S.pause = false; S.tut = false; markTut();
   ['#ovSet', '#ovPause'].forEach(o => $(o).classList.remove('on'));

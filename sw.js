@@ -1,6 +1,6 @@
 /* Service worker: lets Mamak Rush open offline after the first visit.
    Change VERSION whenever you update the game, so phones download the new files. */
-const VERSION = 'mamak-rush-v8';
+const VERSION = 'mamak-rush-v9';
 const FILES = [
   './',
   './index.html',
